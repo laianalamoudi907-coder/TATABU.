@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تَتابُع | TATABU</title>
+<meta name="claude:search" content="نموذج أولي تفاعلي لتطبيق جوال اسمه تَتابُع (TATABU) لتحليل الأثر المتسلسل في خدمات الحج والعمرة. يبدأ بشاشة افتتاحية بالشعار ثم أربع مراحل: إدخال الاضطراب، شبكة الترابط، الأثر المتسلسل، ومحاكاة البدائل. أخضر داكن، مناسب لعرض هاكاثون.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--dk:#123D32;--g:#187C68;--lt:#D9E8DF;--bg:#F5F7F5;--surf:#fff;--tx:#14231E;--mu:#5B6B64;--bd:#D5DED8;--hi:#C0392B;--md:#C77D00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0E1F1A;--surf:#16302A;--tx:#EAF2EE;--mu:#9DB3AA;--bd:#27473F;--lt:#1E4A3F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1F1A;--surf:#16302A;--tx:#EAF2EE;--mu:#9DB3AA;--bd:#27473F;--lt:#1E4A3F}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--tx);display:flex;justify-content:center;background:#0B2A22}
+#app{position:relative;width:100%;max-width:420px;height:100%;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+#splash{position:absolute;inset:0;z-index:5;background:var(--dk);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;transition:opacity .6s,visibility .6s;text-align:center;padding:32px}
+#splash.off{opacity:0;visibility:hidden}
+#logo{animation:pop 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+#splash .tag{font-size:15px;color:var(--lt);max-width:260px;line-height:1.8;animation:pop 1s .5s both}
+#splash .hint{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:12px;color:#8FB5A8}
+header{background:var(--dk);color:#fff;padding:14px 18px 12px;display:flex;align-items:center;gap:10px}
+header svg{width:30px;height:30px}
+header b{font-size:18px}header small{display:block;font-size:11px;color:var(--lt)}
+main{flex:1;overflow:auto;padding:18px}
+h2{font-size:20px;margin-bottom:6px}
+p.s{color:var(--mu);font-size:14px;line-height:1.8;margin-bottom:16px}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.big{font-size:44px;font-weight:700;color:var(--g);line-height:1}
+input[type=range]{width:100%;accent-color:var(--g);margin:14px 0 4px}
+.btn{display:block;width:100%;background:var(--g);color:#fff;border:0;border-radius:12px;padding:14px;font:600 16px inherit;font-family:inherit;cursor:pointer}
+.btn:focus-visible,nav button:focus-visible,.alt:focus-visible{outline:3px solid var(--md);outline-offset:2px}
+nav{display:flex;background:var(--surf);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;padding:10px 4px;font-family:inherit;font-size:12px;color:var(--mu);cursor:pointer}
+nav button b{display:block;font-size:16px;margin-bottom:2px}
+nav button.on{color:var(--g);font-weight:600;box-shadow:inset 0 3px 0 var(--g)}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.bar{height:8px;border-radius:4px;background:var(--lt);flex:1;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}
+.alt{display:block;width:100%;text-align:right;font-family:inherit;color:var(--tx);background:var(--surf);border:2px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.alt.on{border-color:var(--g);background:var(--lt)}
+.alt b{display:block;margin-bottom:2px}.alt span{font-size:13px;color:var(--mu)}
+.ai{border-right:4px solid var(--g);font-size:14px;line-height:1.9}
+.note{font-size:11px;color:var(--mu);text-align:center;margin-top:6px}
+svg.net{width:100%;height:auto;display:block}
+.nd{animation:nd .5s both}@keyframes nd{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.ring{animation:ring 2.2s ease-out infinite}@keyframes ring{from{opacity:.5;r:20}to{opacity:0;r:42}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:500px){#app{height:min(860px,100%);margin:auto;border-radius:28px}body{align-items:center}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="splash" role="button" tabindex="0" aria-label="افتح التطبيق">
+<!-- LOGO SLOT: استبدل هذا الـ SVG بالشعار الرسمي -->
+<div id="logo">
+<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><g stroke="#D9E8DF" stroke-width="3" fill="none"><path d="M30 80 L75 30 L120 80"/></g><circle cx="30" cy="80" r="13" fill="#187C68" stroke="#D9E8DF" stroke-width="3"/><circle cx="75" cy="30" r="16" fill="#D9E8DF"/><circle cx="120" cy="80" r="10" fill="#187C68" stroke="#D9E8DF" stroke-width="3"/><circle cx="75" cy="30" r="26" fill="none" stroke="#D9E8DF" stroke-opacity=".4"/></svg>
+<div style="font-size:46px;font-weight:700;margin-top:6px">تَتابُع</div>
+<div style="letter-spacing:6px;font-size:15px;color:#9ED0BF;direction:ltr">TATABU</div>
+</div>
+<div class="tag">نفهم أثر المشكلة قبل أن يتسع نطاقها</div>
+<div class="hint">المس الشاشة للدخول</div>
+</div>
+<header><svg viewBox="0 0 150 120" aria-hidden="true"><path d="M30 80 L75 30 L120 80" stroke="#D9E8DF" stroke-width="8" fill="none"/><circle cx="30" cy="80" r="16" fill="#187C68"/><circle cx="75" cy="30" r="20" fill="#D9E8DF"/><circle cx="120" cy="80" r="14" fill="#187C68"/></svg><div><b>تَتابُع</b><small>تحليل الأثر المتسلسل · الحج والعمرة</small></div></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+</div>
+<script>
+const N={bus:{n:'النقل بالحافلات',x:170,y:44,w:1,k:0},gate:{n:'بوابات الدخول',x:78,y:128,w:.8,k:1},hotel:{n:'السكن',x:262,y:128,w:.55,k:1},crowd:{n:'إدارة الحشود',x:78,y:216,w:.65,k:2},meal:{n:'الإعاشة',x:262,y:216,w:.4,k:2},health:{n:'الرعاية الصحية',x:170,y:290,w:.3,k:3}};
+const E=[['bus','gate'],['bus','hotel'],['gate','crowd'],['hotel','meal'],['crowd','health'],['meal','health']];
+const ALT=[{id:'a',t:'حافلة احتياطية فورية',s:'تشغيل حافلة من مركز التجمع الأقرب',r:.55},{id:'b',t:'إعادة جدولة التفويج',s:'تأخير الفوج التالي وإعادة ترتيب الدخول',r:.4},{id:'c',t:'تحويل مسار الحافلات',s:'استخدام مسار بديل أقل ازدحامًا',r:.3}];
+const TABS=['الاضطراب','الشبكة','الأثر','البدائل'];
+const S={d:30,tab:0,alt:null};
+const ar=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
+const red=()=>S.alt?ALT.find(a=>a.id===S.alt).r:0;
+const imp=k=>Math.round(S.d*N[k].w*(1-red()));
+const col=k=>{const r=imp(k)/30;return r>=.6?'var(--hi)':r>=.3?'var(--md)':'var(--g)'};
+const total=()=>Object.keys(N).reduce((a,k)=>a+imp(k),0);
+function net(ripple){
+let s='<svg class="net" viewBox="0 0 340 330" role="img" aria-label="شبكة ترابط الخدمات">';
+E.forEach(([a,b])=>{s+=`<line x1="${N[a].x}" y1="${N[a].y}" x2="${N[b].x}" y2="${N[b].y}" stroke="var(--bd)" stroke-width="3"/>`;
+if(ripple)s+=`<line class="nd" style="animation-delay:${N[b].k*.5}s" x1="${N[a].x}" y1="${N[a].y}" x2="${N[b].x}" y2="${N[b].y}" stroke="${col(b)}" stroke-width="4" stroke-dasharray="6 5"/>`});
+Object.keys(N).forEach(k=>{const o=N[k],c=ripple?col(k):'var(--g)';
+if(ripple&&k==='bus')s+=`<circle class="ring" cx="${o.x}" cy="${o.y}" r="20" fill="none" stroke="${c}" stroke-width="3"/>`;
+s+=`<g class="${ripple?'nd':''}" style="animation-delay:${o.k*.5}s"><circle cx="${o.x}" cy="${o.y}" r="${k==='bus'?24:20}" fill="${c}"/><text x="${o.x}" y="${o.y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${ripple?ar(imp(k)):''}</text><text x="${o.x}" y="${o.y+(k==='bus'?42:38)}" text-anchor="middle" font-size="12" fill="var(--tx)">${o.n}</text></g>`});
+return s+'</svg>'}
+const V=[
+()=>`<h2>إدخال الاضطراب</h2><p class="s">حدّد الاضطراب الذي وقع، وسيبدأ تَتابُع بتتبّع أثره على بقية الخدمات.</p>
+<div class="card"><div class="row"><span class="dot" style="background:var(--md)"></span><b>تأخر حافلة</b></div><p class="s" style="margin:0">محطة النقل – مكة المكرمة</p></div>
+<div class="card"><label for="r" style="font-size:14px;color:var(--mu)">مدة التأخر</label><div class="big"><span id="dv">${ar(S.d)}</span> <span style="font-size:18px">دقيقة</span></div><input id="r" type="range" min="10" max="60" step="5" value="${S.d}"></div>
+<button class="btn" data-go="1">حلّل الأثر</button>`,
+()=>`<h2>شبكة الترابط</h2><p class="s">هكذا ترتبط الخدمات ببعضها. أي تعطّل في الحافلات يمرّ عبر هذه الخطوط.</p><div class="card">${net(false)}</div><button class="btn" data-go="2">تتبّع الأثر المتسلسل</button>`,
+()=>`<h2>الأثر المتسلسل</h2><p class="s">تأخر الحافلة ${ar(S.d)} دقيقة ينتقل عبر ${ar(5)} خدمات. الأرقام بالدقائق المتوقعة من التأخير.</p><div class="card">${net(true)}</div>
+${Object.keys(N).filter(k=>k!=='bus').map(k=>`<div class="row"><span class="dot" style="background:${col(k)}"></span><span style="width:110px;font-size:14px">${N[k].n}</span><div class="bar"><i style="width:${imp(k)/S.d*100}%;background:${col(k)}"></i></div><b style="width:34px;text-align:left">${ar(imp(k))}</b></div>`).join('')}
+<button class="btn" style="margin-top:12px" data-go="3">قارن البدائل</button>`,
+()=>{const base=S.d*Object.values(N).reduce((a,o)=>a+o.w,0);const cur=total();const best=ALT.reduce((m,a)=>a.r>m.r?a:m);
+return `<h2>محاكاة البدائل</h2><p class="s">اختر بديلًا وشاهد كيف يتغيّر مجموع التأخير على كل الخدمات.</p>
+${ALT.map(a=>`<button class="alt ${S.alt===a.id?'on':''}" data-alt="${a.id}"><b>${a.t}</b><span>${a.s}</span></button>`).join('')}
+<div class="card"><div class="row"><span style="font-size:14px;color:var(--mu)">مجموع التأخير</span></div><div class="big">${ar(Math.round(cur))} <span style="font-size:18px">دقيقة</span></div>${S.alt?`<p class="s" style="margin:6px 0 0">بدل ${ar(Math.round(base))} دقيقة بدون تدخل (انخفاض ${ar(Math.round(red()*100))}٪)</p>`:'<p class="s" style="margin:6px 0 0">بدون تدخل</p>'}</div>
+<div class="card ai"><b>مساعد الشرح</b><br>${S.alt?`اختيار «${ALT.find(a=>a.id===S.alt).t}» يقطع الأثر عند أول حلقة، فيصل الأثر إلى بوابات الدخول بتأخير أقل، وهذا يخفّف الضغط على إدارة الحشود قبل أن يبلغ الرعاية الصحية.${S.alt!==best.id?` أما «${best.t}» فهو الأقوى أثرًا في هذه المحاكاة.`:' وهو الأقوى أثرًا بين البدائل الثلاثة.'}`:'اختر أحد البدائل لأشرح لك لماذا ينجح في تقليل الأثر.'}</div>
+<p class="note">بيانات تجريبية لأغراض العرض</p>`}];
+function draw(){document.getElementById('main').innerHTML=V[S.tab]();
+document.getElementById('main').scrollTop=0;
+document.getElementById('nav').innerHTML=TABS.map((t,i)=>`<button class="${i===S.tab?'on':''}" data-go="${i}"><b>${ar(i+1)}</b>${t}</button>`).join('');
+const r=document.getElementById('r');if(r){r.oninput=()=>{S.d=+r.value;document.getElementById('dv').textContent=ar(S.d)}}}
+document.getElementById('app').addEventListener('click',e=>{
+const g=e.target.closest('[data-go]');if(g){S.tab=+g.dataset.go;draw();return}
+const a=e.target.closest('[data-alt]');if(a){S.alt=a.dataset.alt;const y=document.getElementById('main').scrollTop;draw();document.getElementById('main').scrollTop=y}});
+const sp=document.getElementById('splash');
+const open=()=>sp.classList.add('off');
+sp.onclick=open;sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()};
+setTimeout(open,3200);
+draw();
+</script>
+</body>
+</html>
